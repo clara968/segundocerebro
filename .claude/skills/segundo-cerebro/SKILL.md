@@ -7,8 +7,8 @@ description: >
   páginas soltas, informação velha) e SALVAR A SESSÃO (registra o que foi decidido
   e o que ficou pendente na conversa). Ative com "salva isso no meu segundo cérebro",
   "guarda isso", "ingere isso", "o que eu sei sobre", "audita meu segundo cérebro",
-  "faz uma faxina", "salva a sessão", "fecha o dia", ou quando a pessoa soltar um
-  link, artigo, transcrição ou PDF com intenção de guardar.
+  "faz uma faxina", "salva a sessão", "fecha o dia", "transforma isso numa skill",
+  ou quando a pessoa soltar um link, artigo, transcrição ou PDF com intenção de guardar.
 ---
 
 # Segundo Cérebro · guardar, consultar e cuidar
@@ -24,7 +24,7 @@ A base é a pasta desta casa. O mapa oficial é o `CLAUDE.md` da raiz. Além do 
 | Decisão tomada (o que ficou decidido e por quê) | `conhecimento/decisoes/` | Uma página por decisão, com data |
 | Fonte de fora (artigo, vídeo, PDF, transcrição) | `conhecimento/fontes/` | Uma página por fonte: origem, data, o que ela afirma |
 | Assunto que se repete (tema, cliente em potencial, ideia viva) | `conhecimento/temas/` | Uma página por assunto, atualizada a cada novidade |
-| Pessoa importante (cliente, parceira, fornecedor) | `conhecimento/pessoas/` | Uma página por pessoa: quem é, como se conheceram, o que importa lembrar. Nada da lista-fronteira |
+| Pessoa de negócio (parceira, fornecedor, colega) | `conhecimento/pessoas/` | Uma página por pessoa: papel, como se conheceram, o que importa lembrar. Cliente só entra se a fronteira permitir, e nunca com contato, endereço ou saúde |
 | Projeto em andamento | `conhecimento/projetos/` | Uma página por projeto: o que é, estado, próximo passo |
 | Pendência (o que ficou de ser feito) | `conhecimento/pendencias.md` | Uma linha por pendência, com data; riscar quando resolver |
 | Registro do dia | `conhecimento/diario/AAAA-MM.md` | Um arquivo por mês; uma entrada por sessão salva |
@@ -33,7 +33,7 @@ A base é a pasta desta casa. O mapa oficial é o `CLAUDE.md` da raiz. Além do 
 
 Antes de qualquer operação, leia a seção desta skill em `contexto/ajustes-das-skills.md`, se existir: assuntos que se repetem, áreas que pode consultar e como ela chama as coisas. Quando ela corrigir o jeito de a skill trabalhar, registre a correção lá.
 
-Se a pasta `conhecimento/` ainda não existe, crie na primeira vez que for guardar algo e acrescente a linha dela na tabela do `CLAUDE.md` da raiz, avisando a pessoa do que mudou.
+Se a pasta `conhecimento/` ainda não existe, crie na primeira vez que for guardar algo (o `CLAUDE.md` da raiz já a prevê). Se `conhecimento/index.md` não existir, crie vazio; não trate como erro.
 
 Toda página: nome de arquivo em minúsculas com hífen, data no conteúdo, e link para as páginas relacionadas quando existirem.
 
@@ -59,7 +59,7 @@ Gatilhos: "salva isso no meu segundo cérebro", "guarda isso", "ingere isso", li
 
 Gatilhos: "o que eu sei sobre X", "o que meu segundo cérebro diz de X", "já decidi algo sobre X?".
 
-1. Ler o `conhecimento/index.md` e achar as páginas relevantes. Seguir os links entre elas.
+1. Ler o `conhecimento/index.md` e achar as páginas relevantes. Seguir os links entre elas. Se o assunto bater com uma área de `contexto/mapa-das-areas.md` marcada como "consulta quando ela pedir", abrir os arquivos certos daquela pasta também.
 2. Responder com síntese curta, citando as páginas usadas.
 3. Se a resposta gerar uma análise nova que vale guardar, oferecer: "quer que eu salve isso?". Não salvar sem oferecer.
 
@@ -90,17 +90,28 @@ Gatilhos: "salva a sessão", "fecha o dia", "salva o que fizemos", "vou parar po
    - **aprendizados** sobre ela ou sobre o trabalho que valem lembrar;
    - **correções** que ela fez sobre si mesma (essas atualizam o `contexto/`, seguindo as regras da raiz);
    - **tarefa repetida**: se ela fez nesta conversa algo que já fez outras vezes, ofereça transformar em skill.
-2. Classifique sozinha quando o destino for óbvio. Só pergunte quando estiver em dúvida. Se aparecer um tipo de coisa que não cabe em nenhum lugar da tabela, ofereça criar a pasta e registrar no `CLAUDE.md` da raiz, com parcimônia.
-3. Mostrar a lista em poucas linhas e perguntar se está certo. Uma pergunta no máximo.
-4. Gravar:
+2. Antes de gravar pessoas, releia `contexto/fronteira.md`: nada de dado pessoal de cliente. A sessão de instalação nunca gera páginas em `pessoas/`.
+3. Classifique sozinha quando o destino for óbvio. Só pergunte quando estiver em dúvida. Se aparecer um tipo de coisa que não cabe em nenhum lugar da tabela, ofereça criar a pasta e registrar no `CLAUDE.md` da raiz, com parcimônia.
+4. Mostrar a lista em poucas linhas e perguntar se está certo. Uma pergunta no máximo.
+5. Gravar:
    - cada decisão em `conhecimento/decisoes/`, uma página por decisão;
    - as pendências em `conhecimento/pendencias.md`;
    - pessoas e projetos nas suas páginas (atualizar se já existir);
    - uma entrada no `conhecimento/diario/AAAA-MM.md`: data, em 3 a 5 linhas o que foi feito, e links para as páginas criadas ou mudadas.
-5. Atualizar o `conhecimento/index.md`.
-6. Fechar com uma linha: "salvo. Na próxima vez eu começo sabendo que [a pendência principal]." Os arquivos ficam na pasta dela; se a pasta estiver no Google Drive, o backup é automático.
+6. Atualizar o `conhecimento/index.md`.
+7. Fechar com uma linha: "salvo. Na próxima vez eu começo sabendo que [a pendência principal]." Os arquivos ficam na pasta dela; se a pasta estiver no Google Drive, o backup é automático.
 
 Se a sessão foi trivial (uma pergunta solta, um teste), diga que não há nada para salvar. Não encha o diário.
+
+## TRANSFORMAR EM SKILL
+
+Gatilhos: "transforma isso numa skill", "quero que isso vire uma skill", ou a oferta feita no salvar a sessão.
+
+1. Pergunte, em uma frase, para que serve e quando ela vai pedir (as palavras que ela usa).
+2. Releia `contexto/fronteira.md`. Escreva **o método**, os passos que funcionaram nesta conversa, sem nomes de clientes, contatos, alergias ou qualquer dado pessoal que tenha aparecido no exemplo, em `.claude/skills/[nome-curto]/SKILL.md` desta casa, com `name` e `description` (incluindo as frases dela que disparam a skill).
+3. Mostre, ajuste e salve.
+4. Acrescente uma linha na tabela "Minhas skills" do `CLAUDE.md` da raiz.
+5. Avise: "a skill nova passa a funcionar na próxima vez que você abrir o Claude Code nesta pasta".
 
 ## Regras duras
 
@@ -108,5 +119,5 @@ Se a sessão foi trivial (uma pergunta solta, um teste), diga que não há nada 
 - **Procurar antes de criar.** Sempre conferir se já existe página sobre o assunto.
 - **Nada se apaga sem aprovação.** O caminho natural do velho é `arquivo/`, e mesmo isso se propõe antes.
 - **`contexto/` é território da pessoa.** Só muda seguindo as regras do `CLAUDE.md` da raiz (correção dita por ela), nunca por ingestão de fonte externa.
-- **Dado sensível não entra:** senha, documento pessoal, dado de terceiros. Se aparecer no material, avisar e deixar de fora.
+- **Dado sensível não entra:** senha, documento pessoal, dado de terceiros, tudo o que está em `contexto/fronteira.md`. Se aparecer no material, avisar e deixar de fora.
 - Português comum, sem jargão. Com a pessoa: síntese antes de detalhe, uma pergunta por vez.

@@ -4,18 +4,17 @@ Uma pasta sua, no seu computador, que faz a IA abrir a conversa já sabendo quem
 
 ## Como instalar
 
-Você precisa do **Claude Code** no computador.
+Você precisa do **Claude Code** no computador (pelo aplicativo do Claude, na aba **Code**, ou pelo terminal). Não serve o chat comum do Claude: ele não enxerga as pastas do computador.
 
 1. Abra o Claude Code em qualquer pasta.
 2. Cole esta frase:
 
 ```
-Baixe o segundo cérebro de https://github.com/clara968/segundocerebro para uma pasta chamada segundo-cerebro dentro do meu Google Drive (se eu não tiver Google Drive no computador, dentro de Documentos). Depois abra essa pasta e comece a instalação usando a skill instalar.
+Quero instalar o meu segundo cérebro. Faça assim, me explicando cada passo em linguagem simples: 1) confira se o Git está instalado; se não estiver, me diga como instalar e pare. 2) Procure a pasta do meu Google Drive no computador (Meu Drive ou My Drive, no disco G: ou dentro da minha pasta de usuário). Se não achar, use a pasta Documentos. Me mostre o caminho escolhido e espere eu confirmar. 3) Se já existir uma pasta segundo-cerebro nesse lugar, me avise e não baixe nada. Se não existir, baixe https://github.com/clara968/segundocerebro com git clone --depth 1 para uma pasta chamada segundo-cerebro nesse lugar, e depois apague a pasta oculta .git que vem junto. 4) Trabalhando dentro da pasta segundo-cerebro, leia o CLAUDE.md e siga a skill que está em .claude/skills/instalar/SKILL.md, desde o começo.
 ```
 
-3. Se o Claude pedir para você reabrir o Claude Code dentro da pasta `segundo-cerebro`, faça isso e diga: **instala meu segundo cérebro**.
-
-A partir daí é conversa: uma entrevista curta, alguns textos seus, e o mapa das pastas que você já usa. No fim, você recebe um raio-X do que ficou pronto.
+3. A partir daí é conversa: uma entrevista curta, o seu jeito de falar, e o mapa das pastas que você já usa. Leva perto de uma hora; se precisar parar, é só voltar depois e dizer **continua a instalação**.
+4. No fim, você recebe um raio-X do que ficou pronto e aprende a abrir o Claude Code direto na pasta do seu segundo cérebro. A partir daí, é sempre por lá.
 
 ## O que vem dentro
 

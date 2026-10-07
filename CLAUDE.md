@@ -4,6 +4,8 @@ Este é o meu acervo pessoal. Leia este arquivo primeiro, em toda sessão.
 
 ## Ao abrir
 
+Se existe `contexto/instalacao-andamento.md`, a instalação ficou no meio: ofereça continuar de onde parou, usando a skill **instalar**.
+
 Se `contexto/sobre-mim.md` ainda não existe, o segundo cérebro não foi instalado: ofereça começar pela skill **instalar** ("vamos montar seu segundo cérebro?").
 
 Se já existe:

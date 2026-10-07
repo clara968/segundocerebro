@@ -17,7 +17,7 @@ O texto sai no nome dela, então tem que soar como ela. Não como uma IA educada
 
 1. Leia `contexto/voz.md` inteiro, incluindo a régua (o que ela nunca diria).
 2. Leia `contexto/fronteira.md` (nada da lista entra no texto) e a seção desta skill em `contexto/ajustes-das-skills.md`, se existir: os formatos e o jeito dela valem mais que as regras gerais abaixo.
-3. Procure no acervo (`conhecimento/index.md`, `contexto/produtos.md`, `contexto/publico.md`) as páginas ligadas ao assunto. Use até 2 ou 3 delas. Fato, preço, nome de produto: só o que estiver escrito lá ou o que ela disser agora. Nunca invente.
+3. Procure no acervo as páginas ligadas ao assunto: `conhecimento/index.md` (se existir), `contexto/produtos.md`, `contexto/publico.md`. Se o assunto bater com uma área de `contexto/mapa-das-areas.md` marcada como "consulta quando ela pedir" (por exemplo, uma receita na pasta de receitas), procure o arquivo lá antes de perguntar. Use até 2 ou 3 fontes. Fato, preço, nome de produto: só o que estiver escrito ou o que ela disser agora. Nunca invente.
 4. Se faltar algo essencial (para quem é, qual o objetivo, se tem preço ou data), faça **uma** pergunta.
 
 Se `voz.md` estiver marcado como "provisória, falta amostra real", avise em uma linha antes do rascunho e peça uma amostra quando ela puder.
@@ -26,14 +26,16 @@ Se `voz.md` estiver marcado como "provisória, falta amostra real", avise em uma
 
 | Formato | Como fazer |
 |---|---|
-| Post e legenda | Começa pelo que interessa a quem lê, não por "hoje eu quero falar sobre". Uma ideia por post. Termina com um convite simples, se fizer sentido |
+| Post e legenda | Começa pelo que interessa a quem lê, não por "hoje eu quero falar sobre". Uma ideia por post. Termina com um convite simples, se fizer sentido. **Legenda de receita** é texto curto sobre o prato (a história, a ocasião, o porquê); não repete ingredientes nem modo de fazer |
 | Mensagem de WhatsApp | Curta, do jeito que ela abre e fecha as mensagens dela. Uma coisa por mensagem |
 | E-mail | Assunto claro. Primeiro parágrafo já diz o motivo. Sem formalidade que ela não usa |
 | Receita | Do jeito que ela ensina: ingredientes com quantidade, passos curtos, e as dicas dela de cozinha no meio, como ela fala quando ensina alguém |
 
 Fora daqui: proposta com custo e preço (pede cálculo, não só texto), página de vendas longa, anúncio pago, texto técnico ou jurídico que precisa de validação profissional. Se pedirem, diga em uma linha que isso pede outro tipo de trabalho.
 
-## Régua geral (vale além da régua dela)
+## Régua geral
+
+Vale quando `contexto/voz.md` não diz nada sobre o ponto. **Se as amostras dela mostram outro costume (ela usa emoji, travessão, abreviação), o jeito dela vence.**
 
 - Sem travessão longo; use vírgula, ponto ou dois-pontos.
 - Sem "não é X, é Y" na mesma frase.
