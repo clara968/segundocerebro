@@ -1,8 +1,8 @@
 # contexto/
 
-Aqui nascem os documentos que contam quem você é. A IA escreve eles com você, na entrevista do guia (passos 4 a 6):
+Aqui nascem os documentos que contam quem você é. A IA escreve eles com você, na instalação (diga "instala meu segundo cérebro"):
 
-- `sobre-mim.md` e `voz.md` valem para qualquer pessoa. Comece por eles.
+- `sobre-mim.md`, `voz.md`, `fronteira.md` e `mapa-das-areas.md` valem para qualquer pessoa.
 - `metodo.md`, `publico.md`, `produtos.md` e `rotina.md` entram só se fizerem sentido para o seu caso.
 
-Não precisa criar nada aqui na mão. Cole os prompts do guia e converse.
+Não precisa criar nada aqui na mão. É só conversar.

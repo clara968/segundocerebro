@@ -2,11 +2,13 @@
 name: segundo-cerebro
 description: >
   Guarda, consulta e cuida do acervo do segundo cérebro (a pasta desta casa).
-  Três operações: GUARDAR (decisão, ideia ou fonte vira página no lugar certo),
-  CONSULTAR ("o que eu sei sobre X") e AUDITAR (contradições, páginas soltas,
-  informação velha). Ative com "salva isso no meu segundo cérebro", "guarda isso",
-  "ingere isso", "o que eu sei sobre", "audita meu segundo cérebro", ou quando a
-  pessoa soltar um link, artigo, transcrição ou PDF com intenção de guardar.
+  Quatro operações: GUARDAR (decisão, ideia ou fonte vira página no lugar certo),
+  CONSULTAR ("o que eu sei sobre X"), AUDITAR (a faxina: contradições, duplicatas,
+  páginas soltas, informação velha) e SALVAR A SESSÃO (registra o que foi decidido
+  e o que ficou pendente na conversa). Ative com "salva isso no meu segundo cérebro",
+  "guarda isso", "ingere isso", "o que eu sei sobre", "audita meu segundo cérebro",
+  "faz uma faxina", "salva a sessão", "fecha o dia", ou quando a pessoa soltar um
+  link, artigo, transcrição ou PDF com intenção de guardar.
 ---
 
 # Segundo Cérebro · guardar, consultar e cuidar
@@ -22,8 +24,14 @@ A base é a pasta desta casa. O mapa oficial é o `CLAUDE.md` da raiz. Além do 
 | Decisão tomada (o que ficou decidido e por quê) | `conhecimento/decisoes/` | Uma página por decisão, com data |
 | Fonte de fora (artigo, vídeo, PDF, transcrição) | `conhecimento/fontes/` | Uma página por fonte: origem, data, o que ela afirma |
 | Assunto que se repete (tema, cliente em potencial, ideia viva) | `conhecimento/temas/` | Uma página por assunto, atualizada a cada novidade |
+| Pessoa importante (cliente, parceira, fornecedor) | `conhecimento/pessoas/` | Uma página por pessoa: quem é, como se conheceram, o que importa lembrar. Nada da lista-fronteira |
+| Projeto em andamento | `conhecimento/projetos/` | Uma página por projeto: o que é, estado, próximo passo |
+| Pendência (o que ficou de ser feito) | `conhecimento/pendencias.md` | Uma linha por pendência, com data; riscar quando resolver |
+| Registro do dia | `conhecimento/diario/AAAA-MM.md` | Um arquivo por mês; uma entrada por sessão salva |
 | O que já cumpriu o papel | `conhecimento/arquivo/` | Nada se apaga; o velho se arquiva |
 | Catálogo de tudo | `conhecimento/index.md` | Uma linha por página. Atualiza a cada criação ou arquivamento |
+
+Antes de qualquer operação, leia a seção desta skill em `contexto/ajustes-das-skills.md`, se existir: assuntos que se repetem, áreas que pode consultar e como ela chama as coisas. Quando ela corrigir o jeito de a skill trabalhar, registre a correção lá.
 
 Se a pasta `conhecimento/` ainda não existe, crie na primeira vez que for guardar algo e acrescente a linha dela na tabela do `CLAUDE.md` da raiz, avisando a pessoa do que mudou.
 
@@ -31,7 +39,7 @@ Toda página: nome de arquivo em minúsculas com hífen, data no conteúdo, e li
 
 ## A peneira (antes de guardar qualquer coisa)
 
-Nem tudo entra. Duas perguntas:
+Nem tudo entra. Primeiro, confira `contexto/fronteira.md`: se o material bate com a lista do que nunca entra, recuse em uma linha, com educação, e não guarde. Depois, duas perguntas:
 
 1. **Serve a quê?** Conecta com o trabalho, um cliente, um projeto ou uma decisão em aberto da pessoa? Sem destinatário claro, não entra. Acumular sem destino é o que transforma acervo em entulho.
 2. **Contradiz algo já registrado?** Se a novidade bate de frente com uma decisão ou página existente, esse é o achado principal: mostre as duas versões e deixe a pessoa bater o martelo. Nunca atualize uma decisão por conta própria.
@@ -45,6 +53,7 @@ Gatilhos: "salva isso no meu segundo cérebro", "guarda isso", "ingere isso", li
 3. Criar ou atualizar a página no lugar certo da tabela acima.
 4. Se o material citar um assunto que já tem página em `temas/`, atualizar essa página citando a fonte nova.
 5. Atualizar o `conhecimento/index.md`.
+6. A cada 10 itens guardados (conte pelas linhas novas do `index.md` desde a última faxina registrada no diário), ofereça uma faxina: "já são 10 coisas novas desde a última arrumação, quer que eu faça uma faxina rápida?".
 
 ## CONSULTAR
 
@@ -54,15 +63,44 @@ Gatilhos: "o que eu sei sobre X", "o que meu segundo cérebro diz de X", "já de
 2. Responder com síntese curta, citando as páginas usadas.
 3. Se a resposta gerar uma análise nova que vale guardar, oferecer: "quer que eu salve isso?". Não salvar sem oferecer.
 
-## AUDITAR
+## AUDITAR (a faxina)
 
-Gatilhos: "audita meu segundo cérebro", "faz uma faxina", "como está o acervo". Vale rodar a cada 10 ou 15 itens guardados.
+Gatilhos: "audita meu segundo cérebro", "faz uma faxina", "como está o acervo", ou a oferta automática a cada 10 itens guardados.
 
-1. Página que ninguém referencia e não serve a nada ativo: candidata a `arquivo/`.
-2. Contradição entre páginas (inclusive entre `conhecimento/` e `contexto/`): mostrar as duas versões.
-3. Informação velha superada por mais nova: propor atualizar a página, mantendo a referência das duas fontes.
-4. Link para página que não existe: apontar.
-5. Relatório curto no chat: achado e correção proposta, uma linha cada. Aplicar só o que a pessoa aprovar.
+1. **Duplicata:** duas páginas sobre a mesma coisa. Propor qual versão vale e juntar a outra nela; a sobra vai para `arquivo/`.
+2. **Página solta:** ninguém referencia e não serve a nada ativo. Propor ligar a uma página que faça sentido ou mandar para `arquivo/`.
+3. **Contradição** entre páginas (inclusive entre `conhecimento/` e `contexto/`): mostrar as duas versões. A pessoa decide.
+4. **Informação velha** superada por mais nova: propor atualizar a página, mantendo a referência das duas fontes.
+5. **Link quebrado** para página que não existe: apontar.
+6. **Pendência esquecida** em `pendencias.md` há mais de 30 dias: perguntar se ainda vale.
+7. **Relatório curto no chat:** achado e correção proposta, uma linha cada. Aplicar só o que a pessoa aprovar.
+8. Registrar no diário do mês: "faxina feita em [data]", para a contagem dos 10 itens recomeçar.
+
+Se a bagunça for de estrutura (pastas inteiras no lugar errado, áreas misturadas), diga isso em uma linha e pergunte se ela quer reorganizar. Não reorganize por conta própria.
+
+## SALVAR A SESSÃO
+
+Gatilhos: "salva a sessão", "fecha o dia", "salva o que fizemos", "vou parar por hoje".
+
+1. Reler a conversa desta sessão e separar:
+   - **decisões** tomadas (o que ficou decidido e por quê);
+   - **pendências** (o que ficou de ser feito, por quem, até quando);
+   - **pessoas** que apareceram e valem ser lembradas;
+   - **projetos** que andaram (o que mudou, qual o próximo passo);
+   - **aprendizados** sobre ela ou sobre o trabalho que valem lembrar;
+   - **correções** que ela fez sobre si mesma (essas atualizam o `contexto/`, seguindo as regras da raiz);
+   - **tarefa repetida**: se ela fez nesta conversa algo que já fez outras vezes, ofereça transformar em skill.
+2. Classifique sozinha quando o destino for óbvio. Só pergunte quando estiver em dúvida. Se aparecer um tipo de coisa que não cabe em nenhum lugar da tabela, ofereça criar a pasta e registrar no `CLAUDE.md` da raiz, com parcimônia.
+3. Mostrar a lista em poucas linhas e perguntar se está certo. Uma pergunta no máximo.
+4. Gravar:
+   - cada decisão em `conhecimento/decisoes/`, uma página por decisão;
+   - as pendências em `conhecimento/pendencias.md`;
+   - pessoas e projetos nas suas páginas (atualizar se já existir);
+   - uma entrada no `conhecimento/diario/AAAA-MM.md`: data, em 3 a 5 linhas o que foi feito, e links para as páginas criadas ou mudadas.
+5. Atualizar o `conhecimento/index.md`.
+6. Fechar com uma linha: "salvo. Na próxima vez eu começo sabendo que [a pendência principal]." Os arquivos ficam na pasta dela; se a pasta estiver no Google Drive, o backup é automático.
+
+Se a sessão foi trivial (uma pergunta solta, um teste), diga que não há nada para salvar. Não encha o diário.
 
 ## Regras duras
 
